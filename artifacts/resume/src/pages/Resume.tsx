@@ -131,8 +131,8 @@ function Hero() {
         >
           {[
             { label: "BCA Graduate", sub: "Patliputra University" },
-            { label: "Vibe Coder", sub: "C / C++ / HTML / CSS" },
-            { label: "Creative", sub: "Photoshop · Video Editing" },
+            { label: "Coder", sub: "C / C++ / HTML / CSS" },
+            { label: "Creative", sub: "Graphic Designing · Video Editing" },
             { label: "Hitman Fan", sub: "Rohit Sharma #45" },
           ].map((s) => (
             <motion.div
@@ -262,7 +262,7 @@ function Blob() {
         transition={{ delay: 1 }}
         className="absolute right-0 top-1/2 -translate-y-1/2 flex flex-col gap-4 text-right"
       >
-        {["BCA Graduate /01", "Vibe Coder /02", "Creative /03"].map((t, i) => (
+        {["BCA Graduate /01", "Coder /02", "Creative /03"].map((t, i) => (
           <motion.p
             key={t}
             initial={{ x: 20, opacity: 0 }}
@@ -348,8 +348,8 @@ function EducationSection() {
    SKILLS
 ═══════════════════════════════════════════════ */
 function SkillsSection() {
-  const tech = ["C", "C++", "HTML", "CSS", "Vibe Coding"];
-  const creative = ["Graphic Editing", "Photoshop", "Poster Making", "Basic Video Editing"];
+  const tech = ["C", "C++", "HTML", "CSS"];
+  const creative = ["Graphic Designing", "Photoshop", "Poster Making", "Video Editing"];
   return (
     <Section id="skills">
       <SectionLabel index="02" title="Skills" />
