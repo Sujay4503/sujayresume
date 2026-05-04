@@ -181,7 +181,7 @@ function Hero() {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.6, duration: 0.8, type: "spring" }}
-        className="absolute bottom-16 right-[26vw] z-20 hidden lg:block"
+        className="absolute bottom-16 right-[8vw] md:right-[26vw] z-20"
       >
         <div className="relative w-44 h-44">
           <div className="absolute inset-0 rounded-full bg-red-600/20 blur-lg" />
