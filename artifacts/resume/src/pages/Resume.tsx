@@ -259,7 +259,7 @@ function SkillGroup({ label, items }: { label: string; items: string[] }) {
 ───────────────────────────────────────── */
 function HobbiesSection() {
   const hobbies = [
-    { title: "Cricket", desc: "Strategic aggression on the field." },
+    { title: "Cricket", desc: "Strategic aggression on the field. Die-hard fan of Rohit Sharma aka The Hitman." },
     { title: "Action Cinema", desc: "Bloody, visceral, unapologetic films." },
     { title: "Coding", desc: "Building by feel and raw instinct." },
     { title: "Graphic Editing", desc: "Posters, Photoshop, visual craftsmanship." },
@@ -349,13 +349,13 @@ function SectionHeader({ title }: { title: string }) {
 
 function FadeSection({ children }: { children: React.ReactNode }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 60 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
