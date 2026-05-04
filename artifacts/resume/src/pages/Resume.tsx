@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const instagramUrl = "https://www.instagram.com/sujayraaz45?igsh=MWZ0YzRtNzdldDNkMw==";
+const facebookUrl = "https://www.facebook.com/share/18opaGxzqa/";
 
 export default function Resume() {
   return (
@@ -137,26 +138,6 @@ function Hero() {
         Based in Bihar, India.
       </motion.p>
 
-      {/* Instagram link */}
-      <motion.a
-        variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1 } }}
-        href={instagramUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(220,38,38,0.5)" }}
-        whileTap={{ scale: 0.97 }}
-        className="flex items-center gap-3 px-6 py-3 border border-red-700 bg-red-950/20 text-red-400 hover:text-white hover:bg-red-700/30 hover:border-red-500 transition-all duration-300 group"
-      >
-        <InstagramIcon />
-        <span className="text-sm tracking-widest uppercase font-bold">@sujayraaz45</span>
-        <motion.span
-          animate={{ x: [0, 4, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="text-red-500"
-        >
-          →
-        </motion.span>
-      </motion.a>
     </motion.header>
   );
 }
@@ -330,6 +311,20 @@ function ContactSection() {
             <p className="text-sm font-bold tracking-wider group-hover:text-red-300">@sujayraaz45</p>
           </div>
         </motion.a>
+        <motion.a
+          href={facebookUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{ scale: 1.03, boxShadow: "0 0 24px rgba(220,38,38,0.45)" }}
+          whileTap={{ scale: 0.97 }}
+          className="flex items-center gap-3 px-6 py-4 border border-red-700 bg-red-950/20 text-red-400 hover:text-white hover:bg-red-700/30 transition-all duration-300 group"
+        >
+          <FacebookIcon />
+          <div>
+            <p className="text-[10px] tracking-widest text-gray-500 uppercase mb-0.5">Facebook</p>
+            <p className="text-sm font-bold tracking-wider group-hover:text-red-300">Sujay Raj</p>
+          </div>
+        </motion.a>
       </div>
     </section>
   );
@@ -384,6 +379,14 @@ function InstagramIcon() {
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
   );
 }
