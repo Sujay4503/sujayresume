@@ -16,6 +16,7 @@ export default function Resume() {
       <EducationSection />
       <SkillsSection />
       <HobbiesSection />
+      <ProjectsSection />
       <ConnectSection />
       <Footer />
     </div>
@@ -44,7 +45,7 @@ function Background() {
    NAVBAR
 ═══════════════════════════════════════════════ */
 function Navbar() {
-  const links = ["Education", "Skills", "Interests", "Connect"];
+  const links = ["Education", "Skills", "Interests", "Projects", "Connect"];
   return (
     <motion.nav
       initial={{ y: -40, opacity: 0 }}
@@ -418,12 +419,140 @@ function HobbiesSection() {
 }
 
 /* ═══════════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════════ */
+function ProjectsSection() {
+  const [certOpen, setCertOpen] = useState(false);
+  const tags = ["React Native", "Expo", "TypeScript", "Express", "AsyncStorage", "KYC Flow", "Live Bidding"];
+  return (
+    <Section id="projects">
+      <SectionLabel index="04" title="Projects" />
+
+      {/* BikeBoli card */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="border border-white/8 bg-[#0a0a0a] overflow-hidden"
+      >
+        {/* Header bar */}
+        <div className="flex items-center justify-between px-8 py-5 border-b border-white/6">
+          <div className="flex items-center gap-4">
+            <span className="text-[10px] font-mono text-red-800">01 /PROJECT</span>
+            <div className="w-px h-4 bg-white/10" />
+            <span className="text-[10px] font-mono text-gray-600">Nalanda College · P.P.U. · 24 Apr 2026</span>
+          </div>
+          <span className="text-[10px] font-mono text-green-600/80 tracking-widest uppercase">Completed</span>
+        </div>
+
+        <div className="flex flex-col lg:flex-row">
+          {/* Text side */}
+          <div className="flex-1 p-8 lg:p-10">
+            <h3
+              className="font-black uppercase leading-none text-white mb-1"
+              style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", letterSpacing: "-0.02em" }}
+            >
+              Bike<span className="text-red-600">Boli</span>
+            </h3>
+            <p className="text-xs font-mono text-gray-500 mb-6 tracking-wide">Sahi Daam Sandaar Ride</p>
+
+            <p className="text-sm text-gray-400 leading-relaxed mb-8 max-w-prose">
+              A cross-platform mobile marketplace for India's pre-owned two-wheeler market.
+              Features a <span className="text-white font-semibold">structured live-bidding auction</span> engine,
+              integrated <span className="text-white font-semibold">Aadhaar / PAN KYC</span> verification,
+              and real-time in-app chat — eliminating price asymmetry and fraud in a $12B market.
+            </p>
+
+            {/* Tag pills */}
+            <div className="flex flex-wrap gap-2 mb-8">
+              {tags.map((t) => (
+                <span key={t} className="text-[10px] font-mono tracking-wider uppercase px-3 py-1 border border-red-900/40 text-red-500/80 bg-red-950/20">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {/* Stats row */}
+            <div className="flex flex-wrap gap-6">
+              {[
+                { label: "Market Size", val: "$12B+" },
+                { label: "Guide", val: "Parmanand Prasad" },
+                { label: "Roll No.", val: "2421440080106" },
+              ].map(({ label, val }) => (
+                <div key={label}>
+                  <p className="text-[9px] font-mono text-gray-600 uppercase tracking-widest">{label}</p>
+                  <p className="text-sm font-bold text-white mt-0.5">{val}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Certificate preview side */}
+          <div className="lg:w-72 p-8 lg:p-6 flex flex-col items-center justify-center gap-4 border-t lg:border-t-0 lg:border-l border-white/6">
+            <p className="text-[9px] font-mono text-gray-600 uppercase tracking-widest self-start lg:self-center">Certificate</p>
+            <motion.button
+              onClick={() => setCertOpen(true)}
+              whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(220,38,38,0.25)" }}
+              whileTap={{ scale: 0.98 }}
+              className="relative w-full max-w-[200px] aspect-[3/4] overflow-hidden border border-white/10 hover:border-red-700/50 transition-all duration-300 group"
+            >
+              <img
+                src="/bikeboli-cert.png"
+                alt="BikeBoli Certificate"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                <span className="text-[10px] font-mono tracking-widest uppercase text-white/80 group-hover:text-white">View →</span>
+              </div>
+            </motion.button>
+            <p className="text-[9px] font-mono text-gray-600 text-center">Nalanda College<br />Patliputra University</p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Certificate lightbox */}
+      {certOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setCertOpen(false)}
+          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-6 cursor-pointer"
+        >
+          <motion.div
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", damping: 20 }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-lg w-full"
+          >
+            <img
+              src="/bikeboli-cert.png"
+              alt="BikeBoli Certificate"
+              className="w-full rounded shadow-2xl border border-white/10"
+            />
+            <button
+              onClick={() => setCertOpen(false)}
+              className="absolute -top-4 -right-4 w-9 h-9 rounded-full bg-red-700 hover:bg-red-600 text-white text-sm font-bold flex items-center justify-center transition-colors"
+            >
+              ✕
+            </button>
+            <p className="text-center text-[10px] font-mono text-gray-500 mt-4 tracking-widest uppercase">Click outside to close</p>
+          </motion.div>
+        </motion.div>
+      )}
+    </Section>
+  );
+}
+
+/* ═══════════════════════════════════════════════
    CONNECT
 ═══════════════════════════════════════════════ */
 function ConnectSection() {
   return (
     <Section id="connect">
-      <SectionLabel index="04" title="Connect" />
+      <SectionLabel index="05" title="Connect" />
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
         <h2
           className="font-black uppercase text-white leading-none"
