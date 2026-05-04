@@ -183,12 +183,13 @@ function Hero() {
         transition={{ delay: 0.6, duration: 0.8, type: "spring" }}
         className="absolute bottom-16 right-[26vw] z-20 hidden lg:block"
       >
-        <div className="relative w-32 h-32">
+        <div className="relative w-44 h-44">
           <div className="absolute inset-0 rounded-full bg-red-600/20 blur-lg" />
           <img
             src="/profile.jpg"
             alt="Sujay Raj"
-            className="relative w-32 h-32 rounded-full object-cover object-top border-2 border-red-700/60 shadow-[0_0_24px_rgba(220,38,38,0.4)]"
+            className="relative w-44 h-44 rounded-full object-cover border-2 border-red-700/60 shadow-[0_0_24px_rgba(220,38,38,0.4)]"
+            style={{ objectPosition: "center 3%" }}
           />
         </div>
       </motion.div>
