@@ -176,24 +176,6 @@ function Hero() {
         <Blob />
       </motion.div>
 
-      {/* ── Profile photo (bottom-left of blob area) ── */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.6, duration: 0.8, type: "spring" }}
-        className="absolute bottom-16 right-[8vw] md:right-[26vw] z-20"
-      >
-        <div className="relative w-44 h-44">
-          <div className="absolute inset-0 rounded-full bg-red-600/20 blur-lg" />
-          <img
-            src="/profile.jpg"
-            alt="Sujay Raj"
-            className="relative w-44 h-44 rounded-full object-cover border-2 border-red-700/60 shadow-[0_0_24px_rgba(220,38,38,0.4)]"
-            style={{ objectPosition: "center 3%" }}
-          />
-        </div>
-      </motion.div>
-
       {/* Scroll hint */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -228,20 +210,29 @@ function Blob() {
           transition={{ duration: 18 + i * 6, repeat: Infinity, ease: "linear" }}
         />
       ))}
-      {/* Core glowing orb */}
+      {/* Core orb — profile photo inside */}
       <motion.div
         animate={{
           scale: [1, 1.06, 1],
           boxShadow: [
-            "0 0 60px 20px rgba(220,38,38,0.2), inset 0 0 40px rgba(220,38,38,0.1)",
-            "0 0 100px 40px rgba(220,38,38,0.35), inset 0 0 60px rgba(220,38,38,0.2)",
-            "0 0 60px 20px rgba(220,38,38,0.2), inset 0 0 40px rgba(220,38,38,0.1)",
+            "0 0 60px 20px rgba(220,38,38,0.2), 0 0 0 3px rgba(220,38,38,0.3)",
+            "0 0 100px 40px rgba(220,38,38,0.4), 0 0 0 3px rgba(220,38,38,0.7)",
+            "0 0 60px 20px rgba(220,38,38,0.2), 0 0 0 3px rgba(220,38,38,0.3)",
           ],
         }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="w-64 h-64 rounded-full bg-gradient-to-br from-red-950 via-[#1a0000] to-black"
-        style={{ border: "1px solid rgba(220,38,38,0.3)" }}
-      />
+        className="w-64 h-64 rounded-full overflow-hidden relative"
+        style={{ border: "2px solid rgba(220,38,38,0.5)" }}
+      >
+        <img
+          src="/profile.jpg"
+          alt="Sujay Raj"
+          className="w-full h-full object-cover"
+          style={{ objectPosition: "center 3%" }}
+        />
+        {/* Subtle red overlay tint */}
+        <div className="absolute inset-0 bg-red-950/10 pointer-events-none" />
+      </motion.div>
       {/* Floating satellite dots */}
       {[
         { top: "15%", left: "20%", size: 8 },
